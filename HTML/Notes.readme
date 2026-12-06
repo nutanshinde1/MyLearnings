@@ -1,0 +1,306 @@
+# HTML5 – Interview Preparation Notes
+
+## 1. Introduction to HTML5
+- **HTML:** HyperText Markup Language; used to structure webpage content.
+- **HTML5:** Modern HTML standard supporting semantic elements, multimedia, forms and browser APIs.
+- HTML = Structure, CSS = Styling, JavaScript = Behaviour.
+- Browsers parse HTML and create the DOM (Document Object Model).
+
+## 2. HTML Document Structure
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to HTML5.</p>
+</body>
+</html>
+```
+- `<!DOCTYPE html>`: Declares HTML5 document type.
+- `<html>`: Root element.
+- `<head>`: Contains metadata and resource links.
+- `<title>`: Sets browser tab title.
+- `<body>`: Contains visible webpage content.
+- `<meta>`: Provides metadata.
+- `lang`: Specifies document language.
+
+## 3. Tags, Elements and Attributes
+- **Tag:** Markup such as `<p>`.
+- **Element:** Complete structure such as `<p>Hello</p>`.
+- **Attribute:** Provides additional information, e.g. `class="intro"`.
+- Paired elements: `<p>Content</p>`.
+- Void elements: `<br>`, `<hr>`, `<img>`, `<input>`, `<meta>`.
+- Global attributes: `id`, `class`, `style`, `title`, `lang`.
+- Boolean attributes: `required`, `disabled`, `checked`.
+
+## 4. Headings, Paragraphs, Lists and Links
+- Headings: `<h1>` to `<h6>`.
+- Paragraph: `<p>`.
+- Line break: `<br>`.
+- Horizontal line: `<hr>`.
+- Ordered list: `<ol>`.
+- Unordered list: `<ul>`.
+- List item: `<li>`.
+- Description list: `<dl>`, `<dt>`, `<dd>`.
+- Hyperlink: `<a href="URL">Link</a>`.
+- `target="_blank"`: Opens link in a new tab.
+- `rel="noopener noreferrer"`: Adds security/privacy protection for new-tab links.
+- `mailto:`: Email link; `tel:`: Telephone link.
+
+## 5. Images, Tables and Hyperlinks
+
+### Images
+```html
+<img src="photo.jpg" alt="Profile photo" width="200" loading="lazy">
+```
+- `src`: Image path.
+- `alt`: Alternative text.
+- `width` / `height`: Image dimensions.
+- `loading="lazy"`: Defers loading until needed.
+
+### Tables
+- `<table>`: Creates table.
+- `<tr>`: Table row.
+- `<th>`: Header cell.
+- `<td>`: Data cell.
+- `<thead>`, `<tbody>`, `<tfoot>`: Table sections.
+- `<caption>`: Table title.
+- `colspan`: Merges columns.
+- `rowspan`: Merges rows.
+- Tables are used for tabular data, not webpage layouts.
+
+## 6. Block-level vs Inline Elements
+
+| Block-level | Inline |
+|---|---|
+| Starts on a new line | Flows within the current line |
+| Usually takes full available width | Takes required content width |
+| Examples: `div`, `p`, `h1` | Examples: `span`, `a`, `strong` |
+
+- `display: block`: Makes an element block-level.
+- `display: inline`: Makes an element inline.
+- `display: inline-block`: Allows width and height while remaining inline.
+
+## 7. Semantic HTML Elements
+**Semantic HTML:** Uses meaningful elements that describe their purpose.
+
+| Element | Purpose |
+|---|---|
+| `<header>` | Introductory/header content |
+| `<nav>` | Navigation links |
+| `<main>` | Main page content |
+| `<section>` | Thematic content grouping |
+| `<article>` | Independent content |
+| `<aside>` | Supplementary content |
+| `<footer>` | Footer information |
+| `<figure>` | Self-contained media/content |
+| `<figcaption>` | Figure caption |
+
+- Non-semantic elements: `<div>`, `<span>`.
+- Semantic HTML improves accessibility, readability and maintainability.
+
+## 8. HTML Forms and Input Types
+**Form:** Collects user data and submits it for processing.
+
+```html
+<form action="/submit" method="POST">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    <button type="submit">Submit</button>
+</form>
+```
+
+Important elements:
+- `<form>`: Defines a form.
+- `<input>`: Accepts user input.
+- `<label>`: Describes an input.
+- `<textarea>`: Multi-line input.
+- `<select>` and `<option>`: Dropdown.
+- `<button>`: Clickable button.
+- `<fieldset>` and `<legend>`: Group related form controls.
+
+Important input types:
+`text`, `password`, `email`, `number`, `tel`, `date`, `time`, `radio`, `checkbox`, `file`, `submit`, `reset`, `button`, `url`, `search`, `color`, `range`, `hidden`.
+
+Important attributes:
+`name`, `value`, `placeholder`, `required`, `readonly`, `disabled`, `min`, `max`, `minlength`, `maxlength`, `pattern`, `multiple`.
+
+### GET vs POST
+| GET | POST |
+|---|---|
+| Sends data through URL parameters | Sends data in request body |
+| Suitable for retrieving data | Suitable for submitting/changing data |
+| Data appears in URL | Data is not normally visible in URL |
+
+POST is not automatically secure; HTTPS is needed to protect data in transit.
+
+## 9. HTML Form Validation
+**Form validation:** Checks user input against predefined rules before processing.
+
+- Client-side validation: Happens in browser.
+- Server-side validation: Happens on backend.
+- `required`: Mandatory field.
+- `minlength`: Minimum characters.
+- `maxlength`: Maximum characters.
+- `min` / `max`: Minimum and maximum values.
+- `pattern`: Regular expression validation.
+- `type="email"`: Checks email format.
+
+```html
+<input type="tel" pattern="[0-9]{10}" required>
+```
+
+**Important:** Client-side validation can be bypassed. Always validate data on the server.
+
+## 10. HTML5 Features
+Major features:
+- Semantic elements.
+- Native audio and video support.
+- Canvas and SVG graphics.
+- New form input types.
+- Built-in form validation.
+- Local Storage and Session Storage.
+- Geolocation API.
+- Drag and Drop API.
+
+### Audio and Video
+```html
+<audio controls>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<video controls width="400">
+    <source src="video.mp4" type="video/mp4">
+</video>
+```
+
+- `controls`: Displays playback controls.
+- `autoplay`: Starts playback automatically.
+- `loop`: Repeats playback.
+- `muted`: Mutes media.
+- `poster`: Video preview image.
+
+### Canvas vs SVG
+| Canvas | SVG |
+|---|---|
+| Pixel-based drawing surface | Vector-based graphics |
+| Drawn using JavaScript | Uses XML-based markup |
+| Suitable for games and dynamic drawing | Suitable for icons and diagrams |
+
+### Geolocation API
+Allows websites to request geographical location with user permission.
+
+```javascript
+navigator.geolocation.getCurrentPosition(
+    position => console.log(position.coords.latitude)
+);
+```
+
+## 11. Local Storage, Session Storage and Cookies
+
+### Local Storage
+- Stores key-value data persistently in browser.
+- Data remains until removed or cleared.
+
+### Session Storage
+- Stores data for the lifetime of a page session.
+- Normally cleared when the tab/window session ends.
+
+### Cookies
+- Small pieces of browser data.
+- Sent automatically with matching HTTP requests.
+- Used for session management and preferences.
+
+| Feature | Local Storage | Session Storage | Cookies |
+|---|---|---|---|
+| Expiration | No automatic expiry | Page session | Configurable |
+| Sent automatically to server | No | No | Yes, when applicable |
+| Typical capacity | Around 5–10 MB | Around 5–10 MB | Around 4 KB per cookie |
+
+Storage limits vary by browser.
+
+### Important JavaScript Methods
+```javascript
+localStorage.setItem("name", "Nutan");
+localStorage.getItem("name");
+localStorage.removeItem("name");
+localStorage.clear();
+```
+
+- `JSON.stringify()`: Converts object into JSON string.
+- `JSON.parse()`: Converts JSON string into object.
+
+**Security:** Avoid storing sensitive authentication secrets in Local Storage. Cookies can use `HttpOnly`, `Secure` and `SameSite` attributes for additional protection.
+
+## 12. HTML Accessibility
+**Accessibility:** Making websites usable by everyone, including people with disabilities.
+
+Important practices:
+- Use semantic HTML.
+- Provide meaningful image `alt` text.
+- Associate labels with form inputs.
+- Support keyboard navigation.
+- Maintain proper heading structure.
+- Provide sufficient color contrast.
+- Add captions to videos when needed.
+
+### ARIA
+ARIA = Accessible Rich Internet Applications.
+
+Provides additional accessibility information to assistive technologies.
+
+Important attributes:
+- `aria-label`: Accessible name.
+- `aria-labelledby`: References an element providing a name.
+- `aria-describedby`: References additional description.
+- `aria-hidden`: Hides content from accessibility APIs.
+- `aria-expanded`: Indicates expanded/collapsed state.
+
+**Best practice:** Prefer semantic HTML first; use ARIA when additional accessibility information is needed.
+
+---
+
+## Important HTML Interview Questions
+
+1. What is HTML and HTML5?
+2. What is the difference between HTML and HTML5?
+3. What is the purpose of `DOCTYPE`?
+4. Difference between tags, elements and attributes?
+5. Difference between `id` and `class`?
+6. Difference between block and inline elements?
+7. What are semantic and non-semantic elements?
+8. Difference between `<div>` and `<span>`?
+9. Difference between GET and POST?
+10. Difference between radio buttons and checkboxes?
+11. Difference between readonly and disabled?
+12. What is form validation?
+13. Difference between Canvas and SVG?
+14. Difference between Local Storage, Session Storage and Cookies?
+15. What is the purpose of the alt attribute?
+16. What is ARIA?
+17. What is the DOM?
+18. What is the purpose of the viewport meta tag?
+
+## HTML5 Quick Revision
+
+- HTML = Structure of webpage.
+- CSS = Styling of webpage.
+- JavaScript = Behaviour of webpage.
+- DOM = Document Object Model.
+- Semantic HTML = Meaningful structure.
+- Forms = Collect user input.
+- GET = URL parameters.
+- POST = Request body.
+- Validation = Checks user input.
+- Canvas = Pixel-based drawing.
+- SVG = Vector graphics.
+- Local Storage = Persistent browser storage.
+- Session Storage = Page-session storage.
+- Cookies = Data sent with matching HTTP requests.
+- ARIA = Accessibility information.
+
